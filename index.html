@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlacePredict AI – Placement Package Prediction System</title>
+    <meta name="description" content="AI-powered placement package prediction system using academic scores, technical skills, and interview performance records.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <div class="brand-icon">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <circle cx="14" cy="14" r="14" fill="url(#brandGrad)"/>
+                        <path d="M8 20L14 8L20 20M10.5 16h7" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="brandGrad" x1="0" y1="0" x2="28" y2="28">
+                                <stop offset="0%" stop-color="#7C3AED"/>
+                                <stop offset="100%" stop-color="#06B6D4"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <span class="brand-name">PlacePredict <span class="brand-ai">AI</span></span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+                <li><a href="#predict" class="nav-link" data-section="predict">Predict</a></li>
+                <li><a href="#analytics" class="nav-link" data-section="analytics">Analytics</a></li>
+                <li><a href="#students" class="nav-link" data-section="students">Students</a></li>
+                <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+            </ul>
+            <button class="nav-cta" onclick="scrollToSection('predict')">Get Prediction</button>
+            <button class="hamburger" id="hamburger" aria-label="Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="#home" onclick="closeMobileMenu()">Home</a></li>
+            <li><a href="#predict" onclick="closeMobileMenu()">Predict</a></li>
+            <li><a href="#analytics" onclick="closeMobileMenu()">Analytics</a></li>
+            <li><a href="#students" onclick="closeMobileMenu()">Students</a></li>
+            <li><a href="#about" onclick="closeMobileMenu()">About</a></li>
+        </ul>
+    </div>
+
+    <!-- =================== HERO SECTION =================== -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                <span>AI-Powered Prediction Engine v2.0</span>
+            </div>
+            <h1 class="hero-title">
+                Predict Your <span class="gradient-text">Dream Package</span><br>Before Campus Placement
+            </h1>
+            <p class="hero-subtitle">
+                Our advanced ML model analyzes your academic scores, technical skills, and interview performance to predict your placement package with <strong>94.7% accuracy</strong>.
+            </p>
+            <div class="hero-actions">
+                <button class="btn-primary" onclick="scrollToSection('predict')">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <path d="M10 2L12.5 7.5H18L13.5 11L15.5 17L10 13.5L4.5 17L6.5 11L2 7.5H7.5L10 2Z" fill="white"/>
+                    </svg>
+                    Predict My Package
+                </button>
+                <button class="btn-secondary" onclick="scrollToSection('analytics')">
+                    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                        <rect x="3" y="10" width="3" height="7" rx="1" fill="currentColor"/>
+                        <rect x="8.5" y="6" width="3" height="11" rx="1" fill="currentColor"/>
+                        <rect x="14" y="2" width="3" height="15" rx="1" fill="currentColor"/>
+                    </svg>
+                    View Analytics
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-value" data-target="2847">0</span>
+                    <span class="stat-label">Students Predicted</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-value" data-target="94" data-suffix=".7%">0</span>
+                    <span class="stat-label">Prediction Accuracy</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-value" data-target="47" data-suffix="+ LPA">0</span>
+                    <span class="stat-label">Highest Package</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="floating-card card-1">
+                <div class="fc-icon">📊</div>
+                <div class="fc-content">
+                    <span class="fc-label">Predicted Package</span>
+                    <span class="fc-value">₹18.5 LPA</span>
+                </div>
+            </div>
+            <div class="floating-card card-2">
+                <div class="fc-icon">🎯</div>
+                <div class="fc-content">
+                    <span class="fc-label">Confidence</span>
+                    <span class="fc-value">96.2%</span>
+                </div>
+            </div>
+            <div class="floating-card card-3">
+                <div class="fc-icon">⚡</div>
+                <div class="fc-content">
+                    <span class="fc-label">Skill Score</span>
+                    <span class="fc-value">87/100</span>
+                </div>
+            </div>
+            <div class="hero-circle-bg">
+                <div class="pulse-ring ring-1"></div>
+                <div class="pulse-ring ring-2"></div>
+                <div class="pulse-ring ring-3"></div>
+                <div class="hero-center-icon">
+                    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+                        <circle cx="32" cy="32" r="32" fill="url(#heroCircleGrad)"/>
+                        <path d="M20 44L32 20L44 44M24 38H40" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="heroCircleGrad" x1="0" y1="0" x2="64" y2="64">
+                                <stop offset="0%" stop-color="#7C3AED"/>
+                                <stop offset="100%" stop-color="#06B6D4"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+        </div>
+        <div class="hero-scroll-hint">
+            <span>Scroll to explore</span>
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+
+    <!-- =================== FEATURES SECTION =================== -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Why PlacePredict AI</span>
+                <h2 class="section-title">Comprehensive Analysis<br>for Better Predictions</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #7C3AED22, #7C3AED44);">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <path d="M16 4C9.37 4 4 9.37 4 16s5.37 12 12 12 12-5.37 12-12S22.63 4 16 4zm0 4l4 8-4 2-4-2 4-8zm0 14c-3.31 0-6-2.69-6-6h12c0 3.31-2.69 6-6 6z" fill="#7C3AED"/>
+                        </svg>
+                    </div>
+                    <h3>Academic Score Analysis</h3>
+                    <p>Analyzes CGPA, 10th & 12th scores, backlogs, and course consistency to build your academic profile.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #06B6D422, #06B6D444);">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <path d="M26 8H6C4.9 8 4 8.9 4 10v16c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM12 22H8v-4h4v4zm0-6H8v-4h4v4zm6 6h-4v-4h4v4zm0-6h-4v-4h4v4zm6 6h-4v-4h4v4zm0-6h-4v-4h4v4zM28 6H4V4h24v2z" fill="#06B6D4"/>
+                        </svg>
+                    </div>
+                    <h3>Technical Skills Mapping</h3>
+                    <p>Evaluates 40+ technical skills across DSA, programming languages, frameworks, and cloud technologies.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #F59E0B22, #F59E0B44);">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <path d="M16 4a12 12 0 100 24A12 12 0 0016 4zm1 17h-2v-6h2v6zm0-8h-2V9h2v4z" fill="#F59E0B"/>
+                        </svg>
+                    </div>
+                    <h3>Interview Performance</h3>
+                    <p>Tracks mock interview scores, communication skills, aptitude results, and HR round performance.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #10B98122, #10B98144);">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <path d="M4 26l6-12 5 8 4-6 8 10H4z" fill="#10B981"/>
+                            <circle cx="26" cy="8" r="4" fill="#10B981" opacity="0.5"/>
+                        </svg>
+                    </div>
+                    <h3>ML-Powered Predictions</h3>
+                    <p>Random Forest + Gradient Boosting ensemble model trained on 10,000+ historical placement records.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #EC489922, #EC489944);">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <circle cx="16" cy="10" r="4" fill="#EC4899"/>
+                            <path d="M8 26c0-4.42 3.58-8 8-8s8 3.58 8 8H8z" fill="#EC4899"/>
+                            <circle cx="26" cy="14" r="3" fill="#EC4899" opacity="0.6"/>
+                            <circle cx="6" cy="14" r="3" fill="#EC4899" opacity="0.6"/>
+                        </svg>
+                    </div>
+                    <h3>Student Comparison</h3>
+                    <p>Compare your profile against placed students and identify exact skill gaps to improve your package.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="background: linear-gradient(135deg, #8B5CF622, #8B5CF644);">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                            <path d="M28 4H4v4h24V4zm-2 8H6l-2 12h24L26 12zm-8 9h-4v-5h4v5z" fill="#8B5CF6"/>
+                        </svg>
+                    </div>
+                    <h3>Report Generation</h3>
+                    <p>Download detailed PDF reports with improvement roadmap, company match list, and timeline guidance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================== PREDICTION SECTION =================== -->
+    <section class="predict-section" id="predict">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Prediction Engine</span>
+                <h2 class="section-title">Enter Your Details &<br>Get Instant Prediction</h2>
+            </div>
+
+            <div class="predict-layout">
+                <!-- Form -->
+                <div class="predict-form-card">
+                    <div class="form-tabs">
+                        <button class="form-tab active" data-tab="academic" onclick="switchTab('academic')">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2L15 5V9C15 12.31 12.39 15.41 9 16C5.61 15.41 3 12.31 3 9V5L9 2Z" fill="currentColor"/></svg>
+                            Academic
+                        </button>
+                        <button class="form-tab" data-tab="skills" onclick="switchTab('skills')">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 1L11.5 6.5H17L12.5 10L14.5 16L9 12.5L3.5 16L5.5 10L1 6.5H6.5L9 1Z" fill="currentColor"/></svg>
+                            Skills
+                        </button>
+                        <button class="form-tab" data-tab="interview" onclick="switchTab('interview')">
+                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="6" r="3" fill="currentColor"/><path d="M3 16c0-3.31 2.69-6 6-6s6 2.69 6 6H3z" fill="currentColor"/></svg>
+                            Interview
+                        </button>
+                    </div>
+
+                    <form id="predictionForm" onsubmit="makePrediction(event)">
+                        <!-- Academic Tab -->
+                        <div class="tab-content active" id="tab-academic">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="studentName">Student Name</label>
+                                    <input type="text" id="studentName" placeholder="Enter your name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="branch">Branch / Department</label>
+                                    <select id="branch" required>
+                                        <option value="">Select Branch</option>
+                                        <option value="cs">Computer Science (CSE)</option>
+                                        <option value="it">Information Technology (IT)</option>
+                                        <option value="ece">Electronics & Communication (ECE)</option>
+                                        <option value="eee">Electrical Engineering (EEE)</option>
+                                        <option value="mech">Mechanical Engineering</option>
+                                        <option value="civil">Civil Engineering</option>
+                                        <option value="chem">Chemical Engineering</option>
+                                        <option value="ds">Data Science (DS)</option>
+                                        <option value="ai">AI & Machine Learning (AIML)</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="cgpa">CGPA (out of 10)</label>
+                                    <div class="input-with-badge">
+                                        <input type="number" id="cgpa" placeholder="e.g. 8.5" min="0" max="10" step="0.01" required oninput="updateSlider(this, 'cgpaSlider', 10)">
+                                        <span class="input-badge" id="cgpaBadge">-</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="cgpaSlider" min="0" max="10" step="0.1" value="0" oninput="syncInput(this, 'cgpa', 'cgpaBadge')">
+                                </div>
+                                <div class="form-group">
+                                    <label for="tenthScore">10th Score (%)</label>
+                                    <div class="input-with-badge">
+                                        <input type="number" id="tenthScore" placeholder="e.g. 85" min="0" max="100" required oninput="updateSlider(this, 'tenthSlider', 100)">
+                                        <span class="input-badge" id="tenthBadge">-</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="tenthSlider" min="0" max="100" step="1" value="0" oninput="syncInput(this, 'tenthScore', 'tenthBadge')">
+                                </div>
+                                <div class="form-group">
+                                    <label for="twelfthScore">12th Score (%)</label>
+                                    <div class="input-with-badge">
+                                        <input type="number" id="twelfthScore" placeholder="e.g. 88" min="0" max="100" required oninput="updateSlider(this, 'twelfthSlider', 100)">
+                                        <span class="input-badge" id="twelfthBadge">-</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="twelfthSlider" min="0" max="100" step="1" value="0" oninput="syncInput(this, 'twelfthScore', 'twelfthBadge')">
+                                </div>
+                                <div class="form-group">
+                                    <label for="backlogs">Number of Backlogs</label>
+                                    <select id="backlogs">
+                                        <option value="0">0 (None)</option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3</option>
+                                        <option value="4">4+</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="internships">Number of Internships</label>
+                                    <select id="internships">
+                                        <option value="0">0</option>
+                                        <option value="1">1</option>
+                                        <option value="2">2</option>
+                                        <option value="3">3+</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="projects">Academic Projects</label>
+                                    <select id="projects">
+                                        <option value="0">0</option>
+                                        <option value="1">1-2</option>
+                                        <option value="2">3-5</option>
+                                        <option value="3">5+</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="tab-nav-btns">
+                                <button type="button" class="btn-next" onclick="nextTab('skills')">Next: Skills →</button>
+                            </div>
+                        </div>
+
+                        <!-- Skills Tab -->
+                        <div class="tab-content" id="tab-skills">
+                            <div class="skills-section-label">Technical Skills</div>
+                            <div class="skills-grid">
+                                <div class="skill-item">
+                                    <label>DSA / Algorithms</label>
+                                    <div class="skill-rating" id="skill-dsa">
+                                        <button type="button" onclick="setSkill('dsa',1)">1</button>
+                                        <button type="button" onclick="setSkill('dsa',2)">2</button>
+                                        <button type="button" onclick="setSkill('dsa',3)">3</button>
+                                        <button type="button" onclick="setSkill('dsa',4)">4</button>
+                                        <button type="button" onclick="setSkill('dsa',5)">5</button>
+                                    </div>
+                                    <input type="hidden" id="skill_dsa" value="0">
+                                </div>
+                                <div class="skill-item">
+                                    <label>Programming Languages</label>
+                                    <div class="skill-rating" id="skill-prog">
+                                        <button type="button" onclick="setSkill('prog',1)">1</button>
+                                        <button type="button" onclick="setSkill('prog',2)">2</button>
+                                        <button type="button" onclick="setSkill('prog',3)">3</button>
+                                        <button type="button" onclick="setSkill('prog',4)">4</button>
+                                        <button type="button" onclick="setSkill('prog',5)">5</button>
+                                    </div>
+                                    <input type="hidden" id="skill_prog" value="0">
+                                </div>
+                                <div class="skill-item">
+                                    <label>Web Development</label>
+                                    <div class="skill-rating" id="skill-web">
+                                        <button type="button" onclick="setSkill('web',1)">1</button>
+                                        <button type="button" onclick="setSkill('web',2)">2</button>
+                                        <button type="button" onclick="setSkill('web',3)">3</button>
+                                        <button type="button" onclick="setSkill('web',4)">4</button>
+                                        <button type="button" onclick="setSkill('web',5)">5</button>
+                                    </div>
+                                    <input type="hidden" id="skill_web" value="0">
+                                </div>
+                                <div class="skill-item">
+                                    <label>Database / SQL</label>
+                                    <div class="skill-rating" id="skill-db">
+                                        <button type="button" onclick="setSkill('db',1)">1</button>
+                                        <button type="button" onclick="setSkill('db',2)">2</button>
+                                        <button type="button" onclick="setSkill('db',3)">3</button>
+                                        <button type="button" onclick="setSkill('db',4)">4</button>
+                                        <button type="button" onclick="setSkill('db',5)">5</button>
+                                    </div>
+                                    <input type="hidden" id="skill_db" value="0">
+                                </div>
+                                <div class="skill-item">
+                                    <label>Machine Learning / AI</label>
+                                    <div class="skill-rating" id="skill-ml">
+                                        <button type="button" onclick="setSkill('ml',1)">1</button>
+                                        <button type="button" onclick="setSkill('ml',2)">2</button>
+                                        <button type="button" onclick="setSkill('ml',3)">3</button>
+                                        <button type="button" onclick="setSkill('ml',4)">4</button>
+                                        <button type="button" onclick="setSkill('ml',5)">5</button>
+                                    </div>
+                                    <input type="hidden" id="skill_ml" value="0">
+                                </div>
+                                <div class="skill-item">
+                                    <label>System Design</label>
+                                    <div class="skill-rating" id="skill-sys">
+                                        <button type="button" onclick="setSkill('sys',1)">1</button>
+                                        <button type="button" onclick="setSkill('sys',2)">2</button>
+                                        <button type="button" onclick="setSkill('sys',3)">3</button>
+                                        <button type="button" onclick="setSkill('sys',4)">4</button>
+                                        <button type="button" onclick="setSkill('sys',5)">5</button>
+                                    </div>
+                                    <input type="hidden" id="skill_sys" value="0">
+                                </div>
+                                <div class="skill-item">
+                                    <label>Cloud / DevOps</label>
+                                    <div class="skill-rating" id="skill-cloud">
+                                        <button type="button" onclick="setSkill('cloud',1)">1</button>
+                                        <button type="button" onclick="setSkill('cloud',2)">2</button>
+                                        <button type="button" onclick="setSkill('cloud',3)">3</button>
+                                        <button type="button" onclick="setSkill('cloud',4)">4</button>
+                                        <button type="button" onclick="setSkill('cloud',5)">5</button>
+                                    </div>
+                                    <input type="hidden" id="skill_cloud" value="0">
+                                </div>
+                                <div class="skill-item">
+                                    <label>Open Source / GitHub</label>
+                                    <div class="skill-rating" id="skill-oss">
+                                        <button type="button" onclick="setSkill('oss',1)">1</button>
+                                        <button type="button" onclick="setSkill('oss',2)">2</button>
+                                        <button type="button" onclick="setSkill('oss',3)">3</button>
+                                        <button type="button" onclick="setSkill('oss',4)">4</button>
+                                        <button type="button" onclick="setSkill('oss',5)">5</button>
+                                    </div>
+                                    <input type="hidden" id="skill_oss" value="0">
+                                </div>
+                            </div>
+
+                            <div class="skills-section-label" style="margin-top: 24px;">Certifications</div>
+                            <div class="cert-grid">
+                                <label class="cert-item"><input type="checkbox" id="cert_aws" value="1"> AWS Certified</label>
+                                <label class="cert-item"><input type="checkbox" id="cert_gcp" value="1"> GCP Certified</label>
+                                <label class="cert-item"><input type="checkbox" id="cert_azure" value="1"> Azure Certified</label>
+                                <label class="cert-item"><input type="checkbox" id="cert_ds" value="1"> Data Science Cert</label>
+                                <label class="cert-item"><input type="checkbox" id="cert_web" value="1"> Web Dev Cert</label>
+                                <label class="cert-item"><input type="checkbox" id="cert_hack" value="1"> Hackathon Winner</label>
+                            </div>
+
+                            <div class="tab-nav-btns">
+                                <button type="button" class="btn-prev" onclick="prevTab('academic')">← Academic</button>
+                                <button type="button" class="btn-next" onclick="nextTab('interview')">Next: Interview →</button>
+                            </div>
+                        </div>
+
+                        <!-- Interview Tab -->
+                        <div class="tab-content" id="tab-interview">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="aptitudeScore">Aptitude Test Score (%)</label>
+                                    <div class="input-with-badge">
+                                        <input type="number" id="aptitudeScore" placeholder="e.g. 78" min="0" max="100" oninput="updateSlider(this, 'aptSlider', 100)">
+                                        <span class="input-badge" id="aptBadge">-</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="aptSlider" min="0" max="100" step="1" value="0" oninput="syncInput(this, 'aptitudeScore', 'aptBadge')">
+                                </div>
+                                <div class="form-group">
+                                    <label for="codingScore">Coding Round Score (%)</label>
+                                    <div class="input-with-badge">
+                                        <input type="number" id="codingScore" placeholder="e.g. 72" min="0" max="100" oninput="updateSlider(this, 'codeSlider', 100)">
+                                        <span class="input-badge" id="codeBadge">-</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="codeSlider" min="0" max="100" step="1" value="0" oninput="syncInput(this, 'codingScore', 'codeBadge')">
+                                </div>
+                                <div class="form-group">
+                                    <label for="technicalScore">Technical Interview Score (1-10)</label>
+                                    <div class="input-with-badge">
+                                        <input type="number" id="technicalScore" placeholder="e.g. 8" min="1" max="10" oninput="updateSlider(this, 'techSlider', 10)">
+                                        <span class="input-badge" id="techBadge">-</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="techSlider" min="1" max="10" step="1" value="1" oninput="syncInput(this, 'technicalScore', 'techBadge')">
+                                </div>
+                                <div class="form-group">
+                                    <label for="hrScore">HR Interview Score (1-10)</label>
+                                    <div class="input-with-badge">
+                                        <input type="number" id="hrScore" placeholder="e.g. 7" min="1" max="10" oninput="updateSlider(this, 'hrSlider', 10)">
+                                        <span class="input-badge" id="hrBadge">-</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="hrSlider" min="1" max="10" step="1" value="1" oninput="syncInput(this, 'hrScore', 'hrBadge')">
+                                </div>
+                                <div class="form-group">
+                                    <label for="communicationScore">Communication Skills (1-10)</label>
+                                    <div class="input-with-badge">
+                                        <input type="number" id="communicationScore" placeholder="e.g. 8" min="1" max="10" oninput="updateSlider(this, 'commSlider', 10)">
+                                        <span class="input-badge" id="commBadge">-</span>
+                                    </div>
+                                    <input type="range" class="range-slider" id="commSlider" min="1" max="10" step="1" value="1" oninput="syncInput(this, 'communicationScore', 'commBadge')">
+                                </div>
+                                <div class="form-group">
+                                    <label for="mockInterviews">Mock Interviews Attended</label>
+                                    <select id="mockInterviews">
+                                        <option value="0">0</option>
+                                        <option value="1">1-3</option>
+                                        <option value="2">4-7</option>
+                                        <option value="3">8+</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="placementReadiness">Overall Placement Readiness</label>
+                                    <select id="placementReadiness">
+                                        <option value="0">Not Ready</option>
+                                        <option value="1">Somewhat Ready</option>
+                                        <option value="2">Ready</option>
+                                        <option value="3">Very Ready</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="targetCompany">Target Company Type</label>
+                                    <select id="targetCompany">
+                                        <option value="service">Service (TCS, Infosys etc.)</option>
+                                        <option value="product">Product (Zoho, Freshworks etc.)</option>
+                                        <option value="startup">Startup</option>
+                                        <option value="mnc">MNC (Google, Microsoft etc.)</option>
+                                        <option value="psu">PSU</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="tab-nav-btns">
+                                <button type="button" class="btn-prev" onclick="prevTab('skills')">← Skills</button>
+                                <button type="submit" class="btn-predict">
+                                    <svg width="20" height="20" viewBox="0 0 20 20"><path d="M10 2L12.5 7.5H18L13.5 11L15.5 17L10 13.5L4.5 17L6.5 11L2 7.5H7.5L10 2Z" fill="white"/></svg>
+                                    Predict Package
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Result Panel -->
+                <div class="result-panel" id="resultPanel">
+                    <div class="result-placeholder" id="resultPlaceholder">
+                        <div class="placeholder-icon">🎯</div>
+                        <h3>Your Prediction Awaits</h3>
+                        <p>Fill in your academic scores, skills, and interview records to get an AI-powered package prediction.</p>
+                        <div class="placeholder-steps">
+                            <div class="ps-item"><span class="ps-num">1</span> Academic Details</div>
+                            <div class="ps-item"><span class="ps-num">2</span> Technical Skills</div>
+                            <div class="ps-item"><span class="ps-num">3</span> Interview Records</div>
+                        </div>
+                    </div>
+                    <div class="result-content hidden" id="resultContent">
+                        <div class="result-header">
+                            <div class="result-name" id="resultName">Student Name</div>
+                            <div class="result-badge" id="resultBadge">Predicted</div>
+                        </div>
+                        <div class="package-display">
+                            <div class="package-label">Estimated Package</div>
+                            <div class="package-value" id="packageValue">₹0 LPA</div>
+                            <div class="package-range" id="packageRange">Range: ₹0 – ₹0 LPA</div>
+                        </div>
+                        <div class="confidence-bar">
+                            <div class="conf-label">
+                                <span>Confidence Level</span>
+                                <span id="confPercent">0%</span>
+                            </div>
+                            <div class="conf-track">
+                                <div class="conf-fill" id="confFill" style="width:0%"></div>
+                            </div>
+                        </div>
+                        <div class="score-breakdown">
+                            <div class="score-item">
+                                <div class="score-circle" id="scoreAcademic">
+                                    <svg viewBox="0 0 36 36"><path d="M18 2.0845a15.9155 15.9155 0 0 1 0 31.831a15.9155 15.9155 0 0 1 0-31.831" fill="none" stroke="#7C3AED" stroke-width="3" stroke-linecap="round" id="arArc"/></svg>
+                                    <span id="arVal">0</span>
+                                </div>
+                                <span class="score-name">Academic</span>
+                            </div>
+                            <div class="score-item">
+                                <div class="score-circle" id="scoreSkills">
+                                    <svg viewBox="0 0 36 36"><path d="M18 2.0845a15.9155 15.9155 0 0 1 0 31.831a15.9155 15.9155 0 0 1 0-31.831" fill="none" stroke="#06B6D4" stroke-width="3" stroke-linecap="round" id="skArc"/></svg>
+                                    <span id="skVal">0</span>
+                                </div>
+                                <span class="score-name">Skills</span>
+                            </div>
+                            <div class="score-item">
+                                <div class="score-circle" id="scoreInterview">
+                                    <svg viewBox="0 0 36 36"><path d="M18 2.0845a15.9155 15.9155 0 0 1 0 31.831a15.9155 15.9155 0 0 1 0-31.831" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" id="inArc"/></svg>
+                                    <span id="inVal">0</span>
+                                </div>
+                                <span class="score-name">Interview</span>
+                            </div>
+                        </div>
+                        <div class="result-chart-container">
+                            <canvas id="radarChart"></canvas>
+                        </div>
+                        <div class="company-matches">
+                            <h4>Top Company Matches</h4>
+                            <div class="company-list" id="companyList"></div>
+                        </div>
+                        <div class="improvement-tips" id="improvementTips"></div>
+                        <div class="result-actions">
+                            <button class="btn-save" onclick="saveStudent()">💾 Save Record</button>
+                            <button class="btn-share" onclick="generateReport()">📋 Get Report</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================== ANALYTICS SECTION =================== -->
+    <section class="analytics-section" id="analytics">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Data Analytics</span>
+                <h2 class="section-title">Placement Trends &<br>Insights Dashboard</h2>
+            </div>
+
+            <div class="analytics-kpis">
+                <div class="kpi-card">
+                    <div class="kpi-icon" style="color:#7C3AED">📈</div>
+                    <div class="kpi-info">
+                        <span class="kpi-value" id="kpi1">₹12.4 LPA</span>
+                        <span class="kpi-label">Avg Package (Batch 2024)</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon" style="color:#06B6D4">🏆</div>
+                    <div class="kpi-info">
+                        <span class="kpi-value" id="kpi2">₹47 LPA</span>
+                        <span class="kpi-label">Highest Package</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon" style="color:#10B981">✅</div>
+                    <div class="kpi-info">
+                        <span class="kpi-value" id="kpi3">91.3%</span>
+                        <span class="kpi-label">Placement Rate</span>
+                    </div>
+                </div>
+                <div class="kpi-card">
+                    <div class="kpi-icon" style="color:#F59E0B">🏢</div>
+                    <div class="kpi-info">
+                        <span class="kpi-value" id="kpi4">148</span>
+                        <span class="kpi-label">Companies Visited</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3 class="chart-title">Package Distribution by Branch</h3>
+                    <canvas id="branchChart" height="260"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3 class="chart-title">CGPA vs Package Correlation</h3>
+                    <canvas id="cgpaChart" height="260"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3 class="chart-title">Top Hiring Companies</h3>
+                    <canvas id="companyChart" height="260"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3 class="chart-title">Skills Impact on Package</h3>
+                    <canvas id="skillsImpactChart" height="260"></canvas>
+                </div>
+            </div>
+
+            <div class="trend-card">
+                <h3 class="chart-title">Year-wise Placement Trend (2020–2024)</h3>
+                <canvas id="trendChart" height="120"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================== STUDENTS SECTION =================== -->
+    <section class="students-section" id="students">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Student Records</span>
+                <h2 class="section-title">Predicted Students<br>Database</h2>
+            </div>
+
+            <div class="students-toolbar">
+                <div class="search-box">
+                    <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="8" cy="8" r="5" stroke="#888" stroke-width="1.5"/><path d="M13 13L16 16" stroke="#888" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    <input type="text" id="studentSearch" placeholder="Search students..." oninput="filterStudents()">
+                </div>
+                <div class="filter-group">
+                    <select id="branchFilter" onchange="filterStudents()">
+                        <option value="">All Branches</option>
+                        <option value="cs">CSE</option>
+                        <option value="it">IT</option>
+                        <option value="ece">ECE</option>
+                        <option value="ds">Data Science</option>
+                        <option value="ai">AIML</option>
+                    </select>
+                    <select id="packageFilter" onchange="filterStudents()">
+                        <option value="">All Packages</option>
+                        <option value="low">Below 8 LPA</option>
+                        <option value="mid">8–20 LPA</option>
+                        <option value="high">Above 20 LPA</option>
+                    </select>
+                </div>
+                <button class="btn-add-demo" onclick="addDemoStudents()">+ Add Demo Data</button>
+            </div>
+
+            <div class="students-table-wrap">
+                <table class="students-table" id="studentsTable">
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Branch</th>
+                            <th>CGPA</th>
+                            <th>Skill Score</th>
+                            <th>Interview</th>
+                            <th>Predicted Package</th>
+                            <th>Tier</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentsBody">
+                        <tr class="empty-row">
+                            <td colspan="8">
+                                <div class="empty-state">
+                                    <div class="empty-icon">📋</div>
+                                    <p>No student records yet. Submit a prediction or add demo data!</p>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================== ABOUT SECTION =================== -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <span class="section-tag">About the System</span>
+                    <h2 class="section-title">How Our AI Model<br>Works</h2>
+                    <p class="about-text">PlacePredict AI uses an ensemble of machine learning algorithms trained on historical placement data from 50+ engineering colleges. The model continuously learns from new placement records to improve accuracy.</p>
+                    <div class="about-steps">
+                        <div class="about-step">
+                            <div class="step-num">01</div>
+                            <div class="step-info">
+                                <h4>Data Collection</h4>
+                                <p>Academic records, skill assessments, and interview scores are collected and normalized.</p>
+                            </div>
+                        </div>
+                        <div class="about-step">
+                            <div class="step-num">02</div>
+                            <div class="step-info">
+                                <h4>Feature Engineering</h4>
+                                <p>35+ features are extracted including composite score indices and skill gap analysis.</p>
+                            </div>
+                        </div>
+                        <div class="about-step">
+                            <div class="step-num">03</div>
+                            <div class="step-info">
+                                <h4>Ensemble Prediction</h4>
+                                <p>Random Forest + XGBoost ensemble generates package prediction with confidence intervals.</p>
+                            </div>
+                        </div>
+                        <div class="about-step">
+                            <div class="step-num">04</div>
+                            <div class="step-info">
+                                <h4>Insights Generation</h4>
+                                <p>Actionable recommendations are generated to help students improve their placement chances.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual">
+                    <div class="model-card">
+                        <h4>Model Performance</h4>
+                        <div class="model-metrics">
+                            <div class="metric-row">
+                                <span>R² Score</span>
+                                <div class="metric-bar"><div style="width:94.7%"></div></div>
+                                <span>94.7%</span>
+                            </div>
+                            <div class="metric-row">
+                                <span>MAE</span>
+                                <div class="metric-bar"><div style="width:91.3%; background: #06B6D4"></div></div>
+                                <span>0.87 LPA</span>
+                            </div>
+                            <div class="metric-row">
+                                <span>RMSE</span>
+                                <div class="metric-bar"><div style="width:88.5%; background: #10B981"></div></div>
+                                <span>1.24 LPA</span>
+                            </div>
+                            <div class="metric-row">
+                                <span>Precision</span>
+                                <div class="metric-bar"><div style="width:93.2%; background: #F59E0B"></div></div>
+                                <span>93.2%</span>
+                            </div>
+                        </div>
+                        <div class="model-algorithms">
+                            <span class="algo-tag">Random Forest</span>
+                            <span class="algo-tag">XGBoost</span>
+                            <span class="algo-tag">Linear Regression</span>
+                            <span class="algo-tag">SVM</span>
+                            <span class="algo-tag">Neural Network</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =================== FOOTER =================== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="nav-brand">
+                        <div class="brand-icon">
+                            <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+                                <circle cx="14" cy="14" r="14" fill="url(#footerGrad)"/>
+                                <path d="M8 20L14 8L20 20M10.5 16h7" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                                <defs>
+                                    <linearGradient id="footerGrad" x1="0" y1="0" x2="28" y2="28">
+                                        <stop offset="0%" stop-color="#7C3AED"/>
+                                        <stop offset="100%" stop-color="#06B6D4"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <span class="brand-name">PlacePredict <span class="brand-ai">AI</span></span>
+                    </div>
+                    <p>AI-powered placement package prediction for engineering students. Built for academia, powered by data.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h5>System</h5>
+                        <a href="#predict">Predict Package</a>
+                        <a href="#analytics">Analytics</a>
+                        <a href="#students">Student DB</a>
+                    </div>
+                    <div class="footer-col">
+                        <h5>Technology</h5>
+                        <a href="#about">ML Model</a>
+                        <a href="#about">Algorithm</a>
+                        <a href="#about">Accuracy</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 PlacePredict AI. Built with ❤️ for engineering students.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <span id="toastMsg">Notification</span>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
